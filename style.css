@@ -7,3 +7,57 @@ select{font:inherit;color:#eef3ff;background:#202a40;border:1px solid #36425b;bo
 .info-page{max-width:800px}.info-page h1{font-size:clamp(38px,7vw,68px)}.info-page p{color:var(--muted)}.info-page a,#privacy p a,#support p a{color:var(--mint);text-decoration:underline;overflow-wrap:anywhere}
 
 .pattern-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.pattern-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.pattern-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;font-size:12px;min-width:0}.pattern-grid canvas{width:48px;max-width:100%;height:auto;aspect-ratio:1/1;pointer-events:none;image-rendering:pixelated}.draw-icon{height:48px;display:grid;place-items:center;font-size:30px}.pattern-grid button[aria-pressed=true]{background:#243b3c}#patternHint{font-size:13px;color:var(--muted)}button:disabled{opacity:.45;cursor:default}@media(max-width:420px){.pattern-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* CWS v1.2 — Mobile scrolling gutter */
+.scrollGutter {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .board {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 36px;
+        gap: 6px;
+        align-items: stretch;
+    }
+
+    .board #board {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .scrollGutter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        background: #202a40;
+        border-left: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 18px;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    .scrollGrip {
+        width: 14px;
+        height: 18px;
+        border-top: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        position: relative;
+    }
+
+    .scrollGrip::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: currentColor;
+        transform: translateY(-50%);
+    }
+}

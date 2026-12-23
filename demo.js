@@ -1,3 +1,11 @@
+// Request media playback audio behavior on supported devices.
+try {
+    if ("audioSession" in navigator) {
+        navigator.audioSession.type = "playback";
+    }
+} catch (error) {
+    console.warn("Cellody audio session configuration:", error);
+}
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('board'), ctx=canvas.getContext('2d');
 const W=64,H=36,N=W*H,palette=['#57e6b0','#65b7ff','#b78af7','#fa78ae','#ffd36c'];
